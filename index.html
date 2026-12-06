@@ -14,7 +14,7 @@
     pointer-events:none; z-index:5;
   }
   .heart-photo{
-    width:min(34vw,230px); min-width:130px; height:auto; overflow:visible;
+    width:min(46vw,300px); min-width:170px; height:auto; overflow:visible;
     filter:drop-shadow(0 0 10px rgba(255,70,130,.85)) drop-shadow(0 0 26px rgba(255,40,100,.5));
     animation:beat 1.6s ease-in-out infinite; transform-origin:50% 55%;
   }
@@ -30,17 +30,22 @@
 <canvas id="gl"></canvas>
 
 <div class="love">
-  <svg class="heart-photo" viewBox="0 0 100 94" xmlns="http://www.w3.org/2000/svg">
+  <svg class="heart-photo" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="heartClip">
-        <path d="M50 92 C10 60 0 42 0 27 C0 11 12 1 26 1 C37 1 46 7 50 18 C54 7 63 1 74 1 C88 1 100 11 100 27 C100 42 90 60 50 92 Z"/>
-      </clipPath>
+      <clipPath id="heartClip"><path d="M50 108 C8 72 0 50 0 32 C0 14 13 1 29 1 C40 1 47 8 50 20 C53 8 60 1 71 1 C87 1 100 14 100 32 C100 50 92 72 50 108 Z"/></clipPath>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
     </defs>
-    <image href="https://i.ibb.co/ks4cywkw/IMG-20261206-190500-840.jpg"
-           x="0" y="-6" width="100" height="110"
-           preserveAspectRatio="xMidYMin slice" clip-path="url(#heartClip)"/>
-    <path d="M50 92 C10 60 0 42 0 27 C0 11 12 1 26 1 C37 1 46 7 50 18 C54 7 63 1 74 1 C88 1 100 11 100 27 C100 42 90 60 50 92 Z"
-          fill="none" stroke="#ff5c93" stroke-width="2.2"/>
+    <!-- soft blurred copy of the photo fills the whole heart -->
+    <g clip-path="url(#heartClip)">
+      <rect width="100" height="110" fill="#2a0614"/>
+      <image href="https://i.ibb.co/ks4cywkw/IMG-20261206-190500-840.jpg" x="-12" y="-6" width="124" height="124"
+             preserveAspectRatio="xMidYMid slice" filter="url(#soft)" opacity=".85"/>
+      <!-- full, uncropped photo (face + body) sitting inside the heart -->
+      <image href="https://i.ibb.co/ks4cywkw/IMG-20261206-190500-840.jpg" x="26" y="20" width="48" height="64"
+             preserveAspectRatio="xMidYMid meet"/>
+      <rect x="26" y="20" width="48" height="64" fill="none" stroke="#ffd1e0" stroke-opacity=".7" stroke-width=".7" rx="1.5"/>
+    </g>
+    <path d="M50 108 C8 72 0 50 0 32 C0 14 13 1 29 1 C40 1 47 8 50 20 C53 8 60 1 71 1 C87 1 100 14 100 32 C100 50 92 72 50 108 Z" fill="none" stroke="#ff5c93" stroke-width="2.2"/>
   </svg>
   <p class="love-text">I love you Pilluuu ❤</p>
 </div>
